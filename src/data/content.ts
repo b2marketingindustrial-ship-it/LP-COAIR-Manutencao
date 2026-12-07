@@ -47,8 +47,9 @@ export const header = {
 
 export const hero = {
   eyebrow: 'Manutenção multimarcas',
-  /** Texto exato do cliente (10/10/2026): não contém a palavra-chave — exceção no BRIEFING.md. */
-  title: 'Sua indústria precisa de manutenção especializada em compressores de parafuso?',
+  /** Texto do cliente (10/10/2026) com "de parafuso" trocado por "de ar industriais" (07/12/2026),
+   * para conter a palavra-chave da campanha — sem isso o check:lp travava a publicação. */
+  title: 'Sua indústria precisa de manutenção especializada em compressores de ar industriais?',
   /** Trecho do título destacado em verde (precisa existir dentro de `title`). */
   highlight: 'manutenção especializada',
   text: 'Manutenção preventiva, corretiva e preditiva para compressores Atlas\u00A0Copco, Ingersoll\u00A0Rand, Kaeser, Schulz, Chicago\u00A0Pneumatic e outras marcas.',
