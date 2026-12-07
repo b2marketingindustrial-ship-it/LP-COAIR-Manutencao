@@ -6,7 +6,7 @@
    --------------------------------------------------------------------------- */
 /* ---------------------------------------------------------------------------
    Fonte provisória com as medidas da Manrope (Arial no Windows/Mac, Liberation Sans
-   no Linux). Enquanto a Manrope do Google Fonts não chega, o texto já ocupa o mesmo
+   no Linux). Enquanto a Manrope (servida pelo próprio site) não chega, o texto já ocupa o mesmo
    espaço: a troca não muda as quebras de linha nem empurra a página (CLS).
    A largura da Arial varia com o peso, por isso há um ajuste por faixa de peso.
    --------------------------------------------------------------------------- */
@@ -71,8 +71,8 @@
   --container-page: 1430px;
 
   /* Uma única família para títulos e corpo; o peso e o tracking fazem a hierarquia. */
-  --font-display: 'Manrope', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Manrope', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope);
+  --font-sans: var(--font-manrope);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -215,5 +215,19 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/*
+ * Seções abaixo da dobra só passam por estilo/layout/pintura quando chegam perto da
+ * tela. Sem isso o primeiro layout da página inteira (~7.800px no celular) cai numa
+ * tarefa única e longa, que o PageSpeed conta como TBT. O `auto` do tamanho intrínseco
+ * guarda a altura real depois da primeira renderização, então a barra de rolagem não pula.
+ */
+@layer base {
+  main > section:not(:first-child),
+  body > footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
 }

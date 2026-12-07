@@ -1,5 +1,5 @@
 ---
-import { getImage } from 'astro:assets'
+import { Font, getImage } from 'astro:assets'
 import logoImg from '../assets/LOGO.png'
 import '../styles/global.css'
 import { site, title as defaultTitle, description as defaultDescription } from '../data/site'
@@ -64,12 +64,7 @@ const jsonLd = {
       imagesizes="100vw"
       fetchpriority="high"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-manrope" preload />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
   </head>
@@ -93,6 +88,11 @@ const jsonLd = {
         // isso é a regra, não a exceção.
         if (params.has('screens')) {
           for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager'
+          // Pelo mesmo motivo, as seções com `content-visibility: auto` (global.css) nunca
+          // chegariam perto da tela e sairiam vazias.
+          for (const el of document.querySelectorAll('main > section, body > footer')) {
+            el.style.contentVisibility = 'visible'
+          }
         }
 
         // ?only=<id> — isola uma seção para o catálogo da biblioteca
